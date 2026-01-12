@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/pet_boarding_db
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  #驼峰
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  #配置别名
+  type-aliases-package: com.cg.entity
+
+# JWT 配置
+jwt:
+  # HS512 算法需要至少 512 bits (64 字节) 的密钥
+  # 建议使用至少 64 个字符的密钥，或者使用 Base64 编码的密钥
+  secret: petBoardingSecretKeyForJwtTokenGeneration2024ThisIsAVeryLongSecretKeyForHS512AlgorithmMustBeAtLeast64CharactersLong
+  expiration: 2592000000  # 30天，单位：毫秒
+
+# 文件上传配置
+upload:
+  path: C:/Users/曾燕玲/Desktop/graduation-project/img
